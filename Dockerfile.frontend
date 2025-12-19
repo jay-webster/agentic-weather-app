@@ -1,0 +1,18 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 1. Copy the frontend code
+COPY app.py .
+
+# 2. Install dependencies
+# We need streamlit for the UI, google-genai for the brain, and mcp for the connection
+RUN pip install --no-cache-dir streamlit google-genai mcp "mcp[sse]"
+
+# 3. Expose Streamlit's default port
+ENV PORT=8080
+EXPOSE 8080
+
+# 4. Run Streamlit
+# We tell Streamlit to listen on 0.0.0.0 so Cloud Run can find it
+CMD ["streamlit", "run", "app.py", "--server.port=8080", "--server.address=0.0.0.0"]
